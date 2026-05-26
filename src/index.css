@@ -1,0 +1,387 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 250 250 252;
+    --foreground: 9 9 11;
+    --card: 255 255 255;
+    --card-foreground: 9 9 11;
+    --primary: 6 182 212; /* Cyan */
+    --secondary: 139 92 246; /* Violet */
+    --accent: 236 72 153; /* Pink */
+    --muted: 244 244 245;
+    --muted-foreground: 113 113 122;
+    --border: 228 228 231;
+    --ring: 6 182 212;
+  }
+
+  .dark {
+    --background: 5 5 10;
+    --foreground: 250 250 250;
+    --card: 9 9 11;
+    --card-foreground: 250 250 250;
+    --primary: 6 182 212;
+    --secondary: 139 92 246;
+    --accent: 236 72 153;
+    --muted: 39 39 42;
+    --muted-foreground: 161 161 170;
+    --border: 39 39 42;
+    --ring: 6 182 212;
+  }
+
+  * {
+    border-color: rgb(var(--border));
+  }
+  
+  body {
+    background-color: rgb(var(--background));
+    color: rgb(var(--foreground));
+    @apply selection:bg-primary/30 selection:text-primary antialiased overflow-x-hidden;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply tracking-tighter;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply backdrop-blur-[20px] bg-foreground/[0.02] border border-foreground/[0.05] shadow-[0_8px_32px_rgba(0,0,0,0.1)];
+  }
+  
+  .glass-card {
+    @apply relative backdrop-blur-[12px] bg-foreground/[0.02] border border-foreground/[0.05] hover:bg-foreground/[0.04] hover:border-foreground/[0.1] hover:shadow-[0_8px_32px_rgba(0,0,0,0.1)] transition-all duration-500 rounded-3xl overflow-hidden;
+  }
+
+  .card-glow::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(800px circle at var(--mouse-x) var(--mouse-y), rgba(255,255,255,0.06), transparent 40%);
+    opacity: 0;
+    transition: opacity 500ms ease;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .card-glow:hover::before {
+    opacity: 1;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-br from-foreground via-foreground/90 to-foreground/40;
+  }
+
+  .text-gradient-cyan {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-blue-500;
+  }
+
+  .text-gradient-purple {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-violet-400 to-fuchsia-500;
+  }
+
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center px-8 py-3.5 overflow-hidden font-bold transition-all bg-gradient-to-r from-primary to-secondary text-white rounded-full hover:scale-105 active:scale-95 shadow-[0_0_20px_rgba(6,182,212,0.3)] hover:shadow-[0_0_30px_rgba(6,182,212,0.5)] duration-300;
+  }
+
+  .btn-secondary {
+    @apply relative inline-flex items-center justify-center px-8 py-3.5 overflow-hidden font-bold transition-all bg-foreground/[0.02] border border-foreground/10 rounded-full hover:bg-foreground/[0.05] active:scale-95 text-foreground duration-300 backdrop-blur-md;
+  }
+
+  .glass {
+    @apply backdrop-blur-[24px] border border-foreground/[0.08] bg-foreground/[0.02] shadow-[0_4px_24px_rgba(0,0,0,0.1)];
+  }
+
+  .glow-blob {
+    @apply absolute rounded-full mix-blend-screen filter blur-[120px] opacity-20 pointer-events-none animate-pulse;
+  }
+}
+
+.bg-grid {
+  background-image: linear-gradient(to right, rgba(var(--foreground), 0.03) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(var(--foreground), 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  -webkit-mask-image: radial-gradient(ellipse 60% 60% at 50% 50%, #000 20%, transparent 100%);
+  mask-image: radial-gradient(ellipse 60% 60% at 50% 50%, #000 20%, transparent 100%);
+}
+
+.noise-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.04;
+  z-index: 100;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgb(var(--background));
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--border));
+  border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--muted-foreground));
+}
+
+.section-divider {
+  @apply h-[1px] w-full bg-gradient-to-r from-transparent via-foreground/10 to-transparent my-24;
+}
+
+/* Locomotive Scroll v5 (Lenis) styles */
+html.lenis, html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* =============================================
+   COMPREHENSIVE RESPONSIVE MEDIA QUERIES
+   Breakpoints: 375, 480, 640, 768, 1024, 1280, 1536, 1920+
+   ============================================= */
+
+/* --- Ultra-small phones (≤375px) — iPhone SE, Galaxy S series --- */
+@media (max-width: 375px) {
+  body {
+    font-size: 14px;
+  }
+
+  .container {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+
+  .section-divider {
+    margin-top: 3rem;
+    margin-bottom: 3rem;
+  }
+
+  .glass-card {
+    border-radius: 1rem;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    padding: 0.625rem 1.25rem;
+    font-size: 0.75rem;
+  }
+
+  .glow-blob {
+    width: 200px !important;
+    height: 200px !important;
+    filter: blur(80px);
+  }
+
+  .bg-grid {
+    background-size: 30px 30px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+}
+
+/* --- Small phones (376px–480px) — iPhone 12/13/14, Pixel 6 --- */
+@media (min-width: 376px) and (max-width: 480px) {
+  body {
+    font-size: 15px;
+  }
+
+  .container {
+    padding-left: 1.25rem !important;
+    padding-right: 1.25rem !important;
+  }
+
+  .section-divider {
+    margin-top: 3.5rem;
+    margin-bottom: 3.5rem;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    padding: 0.75rem 1.5rem;
+    font-size: 0.8125rem;
+  }
+
+  .glow-blob {
+    width: 250px !important;
+    height: 250px !important;
+    filter: blur(90px);
+  }
+
+  .bg-grid {
+    background-size: 35px 35px;
+  }
+}
+
+/* --- Large phones / phablets (481px–639px) --- */
+@media (min-width: 481px) and (max-width: 639px) {
+  body {
+    font-size: 15px;
+  }
+
+  .container {
+    padding-left: 1.5rem !important;
+    padding-right: 1.5rem !important;
+  }
+
+  .glow-blob {
+    width: 300px !important;
+    height: 300px !important;
+  }
+
+  .bg-grid {
+    background-size: 40px 40px;
+  }
+}
+
+/* --- Small tablets (640px–767px) — iPad Mini, small tablets --- */
+@media (min-width: 640px) and (max-width: 767px) {
+  .section-divider {
+    margin-top: 4rem;
+    margin-bottom: 4rem;
+  }
+
+  .glow-blob {
+    width: 350px !important;
+    height: 350px !important;
+  }
+
+  .bg-grid {
+    background-size: 45px 45px;
+  }
+}
+
+/* --- Tablets (768px–1023px) — iPad, iPad Air --- */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .section-divider {
+    margin-top: 5rem;
+    margin-bottom: 5rem;
+  }
+
+  .glow-blob {
+    width: 400px !important;
+    height: 400px !important;
+  }
+
+  .bg-grid {
+    background-size: 50px 50px;
+  }
+}
+
+/* --- Small laptops (1024px–1279px) --- */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .bg-grid {
+    background-size: 55px 55px;
+  }
+}
+
+/* --- Large desktops (≥1536px) --- */
+@media (min-width: 1536px) {
+  body {
+    font-size: 17px;
+  }
+
+  .container {
+    max-width: 1400px;
+  }
+
+  .section-divider {
+    margin-top: 7rem;
+    margin-bottom: 7rem;
+  }
+
+  .glow-blob {
+    width: 700px !important;
+    height: 700px !important;
+    filter: blur(150px);
+  }
+}
+
+/* --- Ultra-wide (≥1920px) --- */
+@media (min-width: 1920px) {
+  body {
+    font-size: 18px;
+  }
+
+  .container {
+    max-width: 1600px;
+  }
+
+  .glow-blob {
+    width: 800px !important;
+    height: 800px !important;
+    filter: blur(160px);
+  }
+
+  .bg-grid {
+    background-size: 80px 80px;
+  }
+}
+
+/* --- Touch device optimizations --- */
+@media (hover: none) and (pointer: coarse) {
+  .glass-card {
+    transition-duration: 200ms;
+  }
+
+  .card-glow::before {
+    display: none;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* --- Reduced motion preference --- */
+@media (prefers-reduced-motion: reduce) {
+  .glow-blob {
+    animation: none !important;
+  }
+
+  .animate-marquee {
+    animation-duration: 60s !important;
+  }
+}
+
+/* --- Landscape phones --- */
+@media (max-height: 500px) and (orientation: landscape) {
+  section {
+    padding-top: 3rem !important;
+    padding-bottom: 3rem !important;
+  }
+
+  .section-divider {
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+  }
+}
